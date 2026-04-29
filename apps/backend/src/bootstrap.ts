@@ -25,10 +25,13 @@ async function createApplication(): Promise<INestApplication> {
 	logger.log("Creating NestJS application...")
 	const app = await NestFactory.create(AppModule, { bodyParser: false })
 
-	// IMPORTANT: Better Auth must be registered BEFORE express.json() body parser.
-	// Better Auth's toNodeHandler reads the raw request stream for body parsing.
-	// If express.json() runs first, it consumes the stream and Better Auth sees
-	// an empty body → sign-in/sign-up return null.
+	// Apply CORS FIRST — before Better Auth middleware — so auth routes
+	// (sign-in, sign-up) include Access-Control-Allow-Origin headers.
+	// Better Auth must still come before express.json() body parser.
+	const corsOrigins = (process.env.CORS_ORIGINS ?? "http://localhost:3015")
+		.split(",").map((o: string) => o.trim())
+	app.enableCors({ origin: corsOrigins, credentials: true })
+
 	setupBetterAuth(app)
 	configureApp(app)
 	setupVersioning(app)
