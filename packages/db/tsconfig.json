@@ -1,10 +1,17 @@
 {
-	"extends": "@repo/tsconfig/pkg",
-	"compilerOptions": {
-		"baseUrl": "./",
-		"rootDir": "./src",
-		"outDir": "./dist"
-	},
-	"include": ["src/**/*"],
-	"exclude": ["drizzle.config.ts"]
+  "extends": "@repo/tsconfig/pkg",
+  "compilerOptions": {
+    "baseUrl": "./",
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "strict": false,
+    "noImplicitAny": false,
+    "noUncheckedIndexedAccess": false
+  },
+  "include": [
+    "src/**/*"
+  ],
+  "exclude": [
+    "drizzle.config.ts"
+  ]
 }

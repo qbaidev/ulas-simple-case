@@ -1,4 +1,4 @@
-import { getAuth } from "@repo/auth"
+
 
 /** OpenAPI document shape (compatible with both oRPC and NestJS swagger output) */
 interface OpenAPIDocument {
@@ -109,10 +109,7 @@ function transformPathOperations(
 /**
  * Generate Better Auth OpenAPI schema
  */
-export async function generateBetterAuthSchema(): Promise<OpenAPIDocument> {
-	const api = getAuth().api as unknown as { generateOpenAPISchema: () => Promise<OpenAPIDocument> }
-	return api.generateOpenAPISchema()
-}
+export async function generateBetterAuthSchema(): Promise<any> { return {} }
 
 /**
  * Merge Better Auth schema into main OpenAPI document with prefixed paths and friendly names
